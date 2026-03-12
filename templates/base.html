@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Transcribe{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <a href="/" class="logo">
+      <div class="logo-mark">
+        <!-- Vercel-style triangle logo -->
+        <svg viewBox="0 0 76 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="white"/>
+        </svg>
+      </div>
+      <span class="logo-text">Transcribe</span>
+    </a>
+    <div class="header-right">
+      {% block header_right %}
+        <span class="badge">v1.0</span>
+      {% endblock %}
+    </div>
+  </header>
+
+  <main>
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer>
+    <span>© 2026 Transcribe</span>
+    <span>Powered by Whisper</span>
+  </footer>
+
+</div>
+
+<script src="{% static 'js/base.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

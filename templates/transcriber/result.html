@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Transcribe — Result{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/result.css' %}">
+{% endblock %}
+
+{% block header_right %}
+  <span class="status-dot">Transcription complete</span>
+  {% if detected_language %}
+    <span class="badge">lang: {{ detected_language }}</span>
+  {% endif %}
+{% endblock %}
+
+{% block main %}
+  <div class="title-row">
+    <h1>Output <em>ready</em></h1>
+    <a href="/" class="upload-again">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      New file
+    </a>
+  </div>
+
+  <!-- Phonetic card -->
+  <div class="transcript-card phonetic-card">
+    <div class="card-header">
+      <div class="card-label">
+        <div class="label-icon phonetic">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <div class="label-text">
+          <strong>Phonetic / Literal</strong>
+          <span>Raw speech output</span>
+        </div>
+      </div>
+      <button class="copy-btn" data-target="phonetic-content">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy
+      </button>
+    </div>
+    <div class="card-body">
+      <p class="phonetic-text" id="phonetic-content">{{ phonetic_text|default:"No phonetic transcription available." }}</p>
+    </div>
+  </div>
+
+  <!-- Standardized card -->
+  <div class="transcript-card standard-card">
+    <div class="card-header">
+      <div class="card-label">
+        <div class="label-icon standard">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="label-text">
+          <strong>Standardized / Cleaned</strong>
+          <span>Corrected output</span>
+        </div>
+      </div>
+      <button class="copy-btn" data-target="standard-content">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy
+      </button>
+    </div>
+    <div class="card-body">
+      <p class="standard-text" id="standard-content">{{ standardized_text|default:"No standardized transcription available." }}</p>
+    </div>
+  </div>
+
+  <!-- Meta strip -->
+  <div class="meta-strip">
+    <div class="meta-item">
+      <span class="meta-value" id="phonetic-wc">—</span>
+      <span class="meta-key">Phonetic words</span>
+    </div>
+    <div class="meta-divider"></div>
+    <div class="meta-item">
+      <span class="meta-value" id="standard-wc">—</span>
+      <span class="meta-key">Standard words</span>
+    </div>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/result.js' %}"></script>
+{% endblock %}

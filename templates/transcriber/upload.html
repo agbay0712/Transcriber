@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Transcribe — Upload{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/upload.css' %}">
+{% endblock %}
+
+{% block header_right %}
+  <span class="badge">Speech · Multilingual</span>
+{% endblock %}
+
+{% block main %}
+  <div class="headline">
+    <h1>Speech to text,<br><em>simplified.</em></h1>
+    <p>Upload any audio or video file. Get both a raw phonetic and a clean standardized transcription — supports 99 languages.</p>
+  </div>
+
+  <div class="card">
+    <form method="post" enctype="multipart/form-data" id="upload-form">
+      {% csrf_token %}
+
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" name="file" id="file-input" accept="audio/*,video/*">
+        <div class="drop-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <span class="drop-label">Click to browse or drop a file</span>
+        <span class="drop-sub">mp3 · mp4 · wav · m4a · mov · aac · ogg</span>
+      </div>
+
+      <div class="formats">
+        <span class="fmt-tag">mp3</span>
+        <span class="fmt-tag">mp4</span>
+        <span class="fmt-tag">wav</span>
+        <span class="fmt-tag">m4a</span>
+        <span class="fmt-tag">mov</span>
+        <span class="fmt-tag">aac</span>
+        <span class="fmt-tag">ogg</span>
+      </div>
+
+      <div id="file-info">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span id="file-name">—</span>
+      </div>
+
+      <div class="notice">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p>Optimized for <strong>spoken speech</strong> only. Music and singing are not supported.</p>
+      </div>
+
+      <button type="submit" class="btn" id="submit-btn" disabled>
+        <span class="btn-idle">
+          <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Transcribe
+        </span>
+        <span class="btn-loading">
+          <svg class="spinner" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+          <span id="loading-label">Uploading...</span>
+        </span>
+      </button>
+
+      <div class="progress-wrap" id="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+
+    </form>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/upload.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,254 @@
+/* ─────────────────────────────────────────
+   result.css — result page
+   ───────────────────────────────────────── */
+
+main {
+  align-items: stretch;
+  max-width: 720px;
+  margin-inline: auto;
+  width: 100%;
+  padding: 3rem 2rem 4rem;
+  gap: 1.25rem;
+}
+
+/* ── Status dot ── */
+.status-dot {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--green);
+  letter-spacing: -0.01em;
+}
+
+.status-dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Title row ── */
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: fadeUp .35s ease both;
+}
+
+.title-row h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+
+.title-row h1 em {
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+/* ── Upload again ── */
+.upload-again {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0 0.85rem;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition: border-color .15s, color .15s, background .15s;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.upload-again:hover {
+  border-color: var(--border-lt);
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.upload-again svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Transcript cards ── */
+.transcript-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.transcript-card:nth-child(2) { animation: fadeUp .35s .05s ease both; }
+.transcript-card:nth-child(3) { animation: fadeUp .35s .1s  ease both; }
+
+/* ── Card header ── */
+.card-header {
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--surface-2);
+}
+
+.card-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.label-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.label-icon svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.label-icon.phonetic {
+  background: var(--blue-dim);
+  color: #4d9fff;
+  border: 1px solid rgba(77,159,255,.2);
+}
+
+.label-icon.standard {
+  background: var(--green-dim);
+  color: var(--green);
+  border: 1px solid rgba(80,227,194,.2);
+}
+
+.label-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.label-text strong {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.label-text span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+}
+
+/* ── Copy button ── */
+.copy-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 0.65rem;
+  height: 28px;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+  letter-spacing: -0.01em;
+}
+
+.copy-btn:hover {
+  border-color: var(--border-lt);
+  color: var(--text);
+}
+
+.copy-btn svg {
+  width: 11px;
+  height: 11px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Card body ── */
+.card-body { padding: 1.25rem; }
+
+.phonetic-text {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.85;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.standard-text {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  letter-spacing: -0.01em;
+}
+
+/* ── Meta strip ── */
+.meta-strip {
+  display: flex;
+  gap: 1.25rem;
+  animation: fadeUp .35s .15s ease both;
+}
+
+.meta-item { display: flex; flex-direction: column; gap: 0.15rem; }
+
+.meta-value {
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+
+.meta-key {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: -0.01em;
+}
+
+.meta-divider {
+  width: 1px;
+  background: var(--border);
+  align-self: stretch;
+}

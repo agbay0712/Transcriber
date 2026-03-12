@@ -1,0 +1,309 @@
+/* ─────────────────────────────────────────
+   upload.css — upload page
+   ───────────────────────────────────────── */
+
+/* ── Headline ── */
+.headline {
+  text-align: center;
+  max-width: 480px;
+  animation: fadeUp .4s ease both;
+}
+
+.headline h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  color: var(--text);
+}
+
+.headline h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, #fff 0%, #888 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.headline p {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+}
+
+/* ── Card ── */
+.card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  animation: fadeUp .4s .08s ease both;
+}
+
+/* ── Drop zone ── */
+.drop-zone {
+  border: 1px dashed var(--border-lt);
+  border-radius: var(--radius-md);
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+  position: relative;
+  background: var(--surface-2);
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+  border-color: var(--border-lt);
+  background: var(--surface-3);
+}
+
+.drop-zone.dragover {
+  border-color: var(--blue);
+  background: var(--blue-dim);
+}
+
+.drop-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+/* ── Drop icon ── */
+.drop-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  transition: border-color .15s;
+}
+
+.drop-zone:hover .drop-icon,
+.drop-zone.dragover .drop-icon {
+  border-color: #555;
+}
+
+.drop-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--text-muted);
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drop-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.drop-sub {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+/* ── Format tags ── */
+.formats {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.fmt-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  padding: 0.18rem 0.45rem;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+}
+
+/* ── File info ── */
+#file-info {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface-3);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+#file-info svg {
+  width: 13px;
+  height: 13px;
+  stroke: var(--text-muted);
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+/* ── Notice ── */
+.notice {
+  margin-top: 0.85rem;
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  padding: 0.7rem 0.85rem;
+  background: rgba(255,170,0,0.04);
+  border: 1px solid rgba(255,170,0,0.15);
+  border-radius: var(--radius-sm);
+}
+
+.notice svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  stroke: #f5a623;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.notice p {
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: #888;
+  font-family: var(--font-sans);
+}
+
+.notice p strong {
+  font-weight: 500;
+  color: #f5a623;
+}
+
+/* ── Submit button ── */
+.btn {
+  margin-top: 0.85rem;
+  width: 100%;
+  padding: 0 1rem;
+  height: 40px;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background .15s, transform .1s;
+}
+
+.btn:not(:disabled):hover {
+  background: #e0e0e0;
+}
+
+.btn:not(:disabled):active {
+  transform: scale(0.99);
+}
+
+.btn:disabled {
+  background: var(--surface-3);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  cursor: not-allowed;
+}
+
+.btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Loading toggle ── */
+.btn-idle,
+.btn-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-loading         { display: none; }
+.btn.is-loading .btn-idle    { display: none; }
+.btn.is-loading .btn-loading { display: flex; }
+
+/* ── Spinner ── */
+.spinner {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 10;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Progress ── */
+.progress-wrap {
+  display: none;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.progress-wrap.visible { display: flex; }
+
+.progress-track {
+  flex: 1;
+  height: 2px;
+  background: var(--surface-3);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--text);
+  border-radius: 100px;
+  transition: width 0.4s ease;
+}
+
+.progress-pct {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  min-width: 2.5rem;
+  text-align: right;
+}
